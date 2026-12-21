@@ -1,20 +1,27 @@
 #!/usr/bin/env python3
-"""Funniest One-Line Excuse for Hitting Snooze — make.fun one-liner entry."""
+"""Hitting-snooze excuse one-liner for the make.fun bounty.
+
+A sleepy person pleading with the alarm itself, treating the
+dream like a portfolio that must not be sold early.
+"""
 import os
 from pathlib import Path
 
-TEXT = "Five more minutes, alarm — my dreams just reached the part where I'm rich, and leaving now would be financially irresponsible."
+# Final wording: five minutes framed as protecting a windfall.
+LINE = (
+    "Five more minutes, alarm — my dreams just reached the part where "
+    "I'm rich, and leaving now would be financially irresponsible."
+)
 
-assert len(TEXT) <= 200, len(TEXT)
-assert "\n" not in TEXT
 
-
-def main() -> None:
-    out_dir = Path(os.getenv("MAKEFUN_OUTPUT_DIR", "/output"))
-    out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_text(TEXT + "\n", encoding="utf-8")
-    print(TEXT)
+def emit() -> str:
+    assert len(LINE) <= 200
+    assert "\n" not in LINE
+    folder = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
+    return LINE
 
 
 if __name__ == "__main__":
-    main()
+    print(emit())
